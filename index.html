@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nona Laundry | Premium &amp; Express Light Interface</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* TEMA PREMIUM LIGHT MODE - MATING DENGAN WARNA BANNER LAUNDRY */
+        :root {
+            --primary: #0062ff;       /* Biru Utama Cerah */
+            --primary-hover: #004ecc; /* Biru Gelap Saat Hover */
+            --light-bg: #f8fafc;      /* Abu-abu Sangat Cerah untuk Latar Belakang */
+            --card-bg: #ffffff;       /* Putih Bersih untuk Komponen Konten */
+            --text-main: #1e293b;     /* Slate Dark untuk Teks Utama Agar Nyaman Dibaca */
+            --text-muted: #64748b;    /* Abu-abu Medium untuk Teks Sekunder */
+            --accent-green: #22c55e;  /* Hijau Segar Simbol Higienis */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION BAR STYLE LIGHT (PREMIUM & STICKY) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--text-main);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        /* HERO HERO SECTION GAYA BANNER MINIMALIS CERAH */
+        .hero {
+            position: relative;
+            padding: 0 0 80px 0;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff 0%, var(--light-bg) 100%);
+            width: 100%;
+        }
+
+        /* BANNER DIBERI BINGKAI POLAROID HALUS SUPAYA MENYATU DENGAN ELEMEN PUTIH */
+        .banner-display-container {
+            width: 100%;
+            max-width: 100%;
+            margin-bottom: 0;
+            position: relative;
+        }
+
+        /* Efek Tirai Putih Gradasi Menuju Latar Belakang */
+        .banner-display-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            background: linear-gradient(to bottom, rgba(248,250,252,0) 0%, rgba(248,250,252,0.6) 60%, var(--light-bg) 100%);
+            pointer-events: none;
+        }
+
+        .banner-display-container img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Teks Mengambang Naik */
+        .hero-content {
+            padding: 0 8%;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 650px;
+            font-weight: 400;
+        }
+
+        /* BUTTON CALL TO ACTION CERAH LUXURY */
+        .netflix-cta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .cta-text {
+            font-size: 1.05rem !important;
+            color: var(--text-muted) !important;
+            margin-bottom: 5px !important;
+        }
+
+        .btn-netflix-large {
+            background: linear-gradient(135deg, var(--primary) 0%, #0052d4 100%);
+            color: #fff;
+            padding: 16px 45px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 25px rgba(0, 98, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-netflix-large:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 98, 255, 0.35);
+        }
+
+        /* LAYANAN, TARIF & ORDER SECTION MODE CERAH */
+        .services-section, .satuan-section, .order-section {
+            padding: 90px 8% 80px 8%;
+            background-color: var(--card-bg);
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .satuan-section, .order-section {
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        /* GRID CARDS THUMBNAIL MODEL TERBARU DENGAN TEMA CERAH */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--light-bg);
+            border: 1px solid #e2e8f0;
+            padding: 35px 20px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            background: var(--card-bg);
+            border-color: var(--primary);
+            z-index: 5;
+            box-shadow: 0 20px 40px rgba(0, 98, 255, 0.06);
+        }
+
+        .card.featured {
+            border: 2px solid var(--primary);
+            background: var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0, 98, 255, 0.04);
+        }
+
+        .badge-populer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-green);
+            color: white;
+            padding: 5px 18px;
+            font-size: 11px;
+            font-weight: 800;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .card-speed {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card.featured .card-speed {
+            color: var(--primary);
+        }
+
+        .price-tag {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .price-tag span {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .btn-select {
+            width: 100%;
+            padding: 12px;
+            background: var(--card-bg);
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .card:hover .btn-select, .card.featured .btn-select {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 98, 255, 0.2);
+        }
+
+        .order-container{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.info-card,
+.order-card{
+    background:#fff;
+    padding:30px;
+    border-radius:16px;
+    border:1px solid #e2e8f0;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.pay-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.pay-item{
+    padding:15px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    cursor:pointer;
+    background:#fff;
+    text-align:center;
+    font-weight:600;
+}
+
+.pay-item.active{
+    border-color:var(--primary);
+    background:#eff6ff;
+}
+
+.btn-submit{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:var(--primary);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn-submit:hover{
+    background:var(--primary-hover);
+}
+
+.info-item{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.info-item i{
+    font-size:24px;
+    color:var(--primary);
+}
+
+        /* RESPONSIVITAS MOBILE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-content { margin-top: -10px; }
+            nav { padding: 15px 5%; }
+            nav ul { display: none; }
+            .order-container { grid-template-columns: 1fr !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NONA<span>LAUNDRY</span></div>
+        <ul>
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#layanan">Paket Layanan</a></li>
+            <li><a href="#satuan">Tarif Satuan</a></li>
+            <li><a href="#order">Pesan Instan</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="banner-display-container">
+            <img src="laundry.jpg" alt="Banner Utama Nona Laundry">
+        </div>
+
+        <div class="hero-content">
+            <h1>Layanan Laundry Premium &amp; Super Cepat</h1>
+            <p>Pakaian bersih maksimal, harum semerbak, dan rapi sempurna secepat kilat. Kami siap jemput antar langsung ke depan pintu rumah Anda.</p>
+            
+            <div class="netflix-cta">
+                <p class="cta-text">Ingin merasakan kebersihan pakaian kelas bintang lima?</p>
+                <a href="#order" class="btn-netflix-large">
+                    Mulai Penjemputan <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="services-section" id="layanan">
+        <h2 class="section-title">Pilih Paket Terbaik Anda</h2>
+        <p class="section-subtitle">Tentukan kecepatan pengerjaan kiloan yang paling ideal hari ini.</p>
+
+        <div class="services-grid">
+            <div class="card featured" onclick="pilihPaket('Cuci Setrika - 3 Hari', 'Rp 4.000')">
+                <div class="badge-populer">Best Value</div>
+                <div class="card-icon"><i class="fas fa-tshirt"></i></div>
+                <h3>Cuci Setrika</h3>
+                <div class="card-speed">Reguler (3 Hari)</div>
+                <div class="price-tag">Rp 4.000 <span>/ Kg</span></div>
+                <button class="btn-select">Pilih Paket</button>
+            </div>
+
+            <div class="card" onclick="pilihPaket('Cuci Setrika - 2 Hari', 'Rp 5.000')">
+                <div class="card-icon"><i class="fas fa-tshirt"></i></div>
+                <h3>Cuci Setrika</h3>
+                <div class="card-speed">Normal (2 Hari)</div>
+                <div class="price-tag">Rp 5.000 <span>/ Kg</span></div>
+                <button class="btn-select">Pilih Paket</button>
+            </div>
+
+            <div class="card" onclick="pilihPaket('Cuci Setrika - 1 Hari', 'Rp 6.000')">
+                <div class="card-icon"><i class="fas fa-tshirt"></i></div>
+                <h3>Cuci Setrika</h3>
+                <div class="card-speed">Express (1 Hari)</div>
+                <div class="price-tag">Rp 6.000 <span>/ Kg</span></div>
+                <button class="btn-select">Pilih Paket</button>
+            </div>
+
+            <div class="card" onclick="pilihPaket('Cuci Setrika - Ekspres 6 Jam', 'Rp 8.000')">
+                <div class="card-icon"><i class="fas fa-bolt" style="color: #eab308;"></i></div>
+                <h3>Cuci Setrika</h3>
+                <div class="card-speed" style="color: #eab308; font-weight: bold;">Super Kilat (6 Jam)</div>
+                <div class="price-tag">Rp 8.000 <span>/ Kg</span></div>
+                <button class="btn-select">Pilih Paket</button>
+            </div>
+
+            <div class="card" onclick="pilihPaket('Cuci Kering / Setrika Saja - 2 Hari', 'Rp 4.000')">
+                <div class="card-icon"><i class="fas fa-wind"></i></div>
+                <h3>Cuci Kering / Setrika</h3>
+                <div class="card-speed">Normal (2 Hari)</div>
+                <div class="price-tag">Rp 4.000 <span>/ Kg</span></div>
+                <button class="btn-select">Pilih Paket</button>
+            </div>
+
+            <div class="card" onclick="pilihPaket('Cuci Kering / Setrika Saja - 1 Hari', 'Rp 5.000')">
+                <div class="card-icon"><i class="fas fa-wind"></i></div>
+                <h3>Cuci Kering / Setrika</h3>
+                <div class="card-speed">Express (1 Hari)</div>
+                <div class="price-tag">Rp 5.000 <span>/ Kg</span></div>
+                <button class="btn-select">Pilih Paket</button>
+            </div>
+
+            <div class="card" onclick="pilihPaket('Cuci Kering / Setrika Saja - Ekspres 6 Jam', 'Rp 7.000')">
+                <div class="card-icon"><i class="fas fa-bolt" style="color: #eab308;"></i></div>
+                <h3>Cuci Kering / Setrika</h3>
+                <div class="card-speed" style="color: #eab308; font-weight: bold;">Super Kilat (6 Jam)</div>
+                <div class="price-tag">Rp 7.000 <span>/ Kg</span></div>
+                <button class="btn-select">Pilih Paket</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="satuan-section" id="satuan">
+    <div class="table-container">
+        <table class="satuan-table">
+            <thead>
+                <tr>
+                    <th>Jenis Perlengkapan / Pakaian</th>
+                    <th>Estimasi Tarif</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sprei</td>
+                    <td>Rp 5.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Sprei','Rp 5.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Selimut Kecil</td>
+                    <td>Rp 5.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Selimut Kecil','Rp 5.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Selimut Sedang</td>
+                    <td>Rp 10.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Selimut Sedang','Rp 10.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Selimut Besar</td>
+                    <td>Rp 15.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Selimut Besar','Rp 15.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Bed Cover (100x200)</td>
+                    <td>Rp 15.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Bed Cover (100x200)','Rp 15.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Bed Cover (120x200)</td>
+                    <td>Rp 20.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Bed Cover (120x200)','Rp 20.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Bed Cover (160x200)</td>
+                    <td>Rp 25.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Bed Cover (160x200)','Rp 25.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Bed Cover (180x200)</td>
+                    <td>Rp 30.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Bed Cover (180x200)','Rp 30.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Bed Cover Jumbo</td>
+                    <td>Rp 35.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Bed Cover Jumbo','Rp 35.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Jas / Blazer</td>
+                    <td>Rp 10.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Jas / Blazer','Rp 10.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Mukena</td>
+                    <td>Rp 5.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Mukena','Rp 5.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Sajadah Tipis</td>
+                    <td>Rp 5.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Sajadah Tipis','Rp 5.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>Sajadah Tebal</td>
+                    <td>Rp 10.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: Sajadah Tebal','Rp 10.000')">Pilih</button></td>
+                </tr>
+
+                <tr>
+                    <td>CD / BH</td>
+                    <td>Rp 1.000</td>
+                    <td><button type="button" class="pay-item" onclick="pilihPaket('Satuan: CD / BH','Rp 1.000')">Pilih</button></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="order-section" id="order">
+        <h2 class="section-title">Konfirmasi Pengiriman Order</h2>
+        <p class="section-subtitle">Lengkapi formulir digital di bawah, kurir ekspedisi kami akan meluncur ke lokasi Anda.</p>
+
+        <div class="order-container">
+            <div class="info-card">
+                <h3><i class="fas fa-shield-alt" style="color: var(--accent-green)"></i> Garansi Higienis Nona</h3>
+                <p>Pakaian Anda dikerjakan secara higienis menggunakan mesin terpisah untuk tiap pelanggan, air bersih terfilter bebas zat kapur, dan detergen ramah serat kain.</p>
+                
+                <div class="info-item">
+                    <i class="fas fa-truck"></i>
+                    <div>
+                        <h4>Penjemputan Armada Kilat</h4>
+                        <p>Kurir standby meluncur cepat menuju lokasi penjemputan Anda.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Selesai Tepat Waktu</h4>
+                        <p>Keterlambatan pengerjaan berhak mendapatkan kompensasi potongan harga.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-card">
+                <form id="laundryForm">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input
+                            type="text"
+                            id="nama"
+                            placeholder="Masukkan nama lengkap"
+                            required>
+                        <label for="layanan">Paket Pilihan</label>
+                        <select id="layanan" required>
+                            <option value="">-- Tentukan Paket Anda --</option>
+
+                            <option value="Cuci Setrika - 3 Hari">Cuci Setrika - 3 Hari (Rp 4.000/Kg)</option>
+                            <option value="Cuci Setrika - 2 Hari">Cuci Setrika - 2 Hari (Rp 5.000/Kg)</option>
+                            <option value="Cuci Setrika - 1 Hari">Cuci Setrika - 1 Hari (Rp 6.000/Kg)</option>
+                            <option value="Cuci Setrika - Ekspres 6 Jam">Cuci Setrika - Ekspres 6 Jam (Rp 8.000/Kg)</option>
+
+                            <option value="Cuci Kering / Setrika Saja - 2 Hari">Cuci Kering / Setrika Saja - 2 Hari (Rp 4.000/Kg)</option>
+                            <option value="Cuci Kering / Setrika Saja - 1 Hari">Cuci Kering / Setrika Saja - 1 Hari (Rp 5.000/Kg)</option>
+                            <option value="Cuci Kering / Setrika Saja - Ekspres 6 Jam">Cuci Kering / Setrika Saja - Ekspres 6 Jam (Rp 7.000/Kg)</option>
+
+                            <option value="Satuan: Sprei">Satuan: Sprei (Rp 5.000)</option>
+                            <option value="Satuan: Selimut Kecil">Satuan: Selimut Kecil (Rp 5.000)</option>
+                            <option value="Satuan: Selimut Sedang">Satuan: Selimut Sedang (Rp 10.000)</option>
+                            <option value="Satuan: Selimut Besar">Satuan: Selimut Besar (Rp 15.000)</option>
+
+                            <option value="Satuan: Bed Cover (100x200)">Satuan: Bed Cover (100x200) (Rp 15.000)</option>
+                            <option value="Satuan: Bed Cover (120x200)">Satuan: Bed Cover (120x200) (Rp 20.000)</option>
+                            <option value="Satuan: Bed Cover (160x200)">Satuan: Bed Cover (160x200) (Rp 25.000)</option>
+                            <option value="Satuan: Bed Cover (180x200)">Satuan: Bed Cover (180x200) (Rp 30.000)</option>
+                            <option value="Satuan: Bed Cover Jumbo">Satuan: Bed Cover Jumbo (Rp 35.000)</option>
+
+                            <option value="Satuan: Jas / Blazer">Satuan: Jas / Blazer (Rp 10.000)</option>
+                            <option value="Satuan: Mukena">Satuan: Mukena (Rp 5.000)</option>
+                            <option value="Satuan: Sajadah Tipis">Satuan: Sajadah Tipis (Rp 5.000)</option>
+                            <option value="Satuan: Sajadah Tebal">Satuan: Sajadah Tebal (Rp 10.000)</option>
+                            <option value="Satuan: CD / BH">Satuan: CD / BH (Rp 1.000)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aroma">Varian Parfum Mewah</label>
+                        <select id="aroma" required>
+                            <option value="">-- Pilih Aroma --</option>
+                            <option value="Lavender">Lavender</option>
+                            <option value="Ocean">Ocean</option>
+                            <option value="Sakura">Sakura</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamat">Alamat Lengkap Penjemputan</label>
+                        <textarea id="alamat" rows="3" placeholder="Masukkan nama jalan, nomor rumah, atau patokan lokasi..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Metode Pembayaran</label>
+                        <div class="pay-grid">
+                            <div class="pay-item active" onclick="setMetode(this, 'Cash On Delivery (COD)')">
+                                <i class="fas fa-money-bill-wave" style="color: var(--accent-green)"></i> Bayar di Tempat (COD)
+                            </div>
+                            <div class="pay-item" onclick="setMetode(this, 'Transfer Bank / QRIS')">
+                                <i class="fas fa-university" style="color: var(--primary)"></i> Transfer / QRIS
+                            </div>
+                        </div>
+                        <input type="hidden" id="metode" value="Cash On Delivery (COD)">
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fab fa-whatsapp"></i> Kirim Order Melalui WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 45px; color: var(--text-muted); font-size: 13.5px; border-top: 1px solid #e2e8f0; background: #f1f5f9; letter-spacing: 0.3px;">
+        &copy; 2026 Nona Laundry Premium. Hak Cipta Dilindungi. Desain Antarmuka Eksklusif Mode Cerah | Website simulasi tugas IMK.
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
